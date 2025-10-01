@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %} 
+    <h1>Add New Drink</h1>
+    <form action="{{ url_for('menu.add_specific_item', item_type='drink') }}" method="post">
+        <div>
+            <label for="title">Title:</label>
+            <input type="text" id="title" name="title" required>
+        </div>
+        <div>
+            <label for="cost">Cost (£):</label>
+            <input type="number" id="cost" name="cost" required min="0">
+        </div>
+        <button type="submit">Add Drink</button>
+    </form>
+{% endblock %}

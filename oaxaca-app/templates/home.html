@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Table Selection</title>
+    
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/styleMM.css') }}" rel="stylesheet">
+    <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    
+    <!-- Table Cards -->
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='assets/img/about.jpg') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            height: 100vh; 
+            color: #fff;
+            padding-top: 80px;
+            font-family: "Open Sans", sans-serif;
+        }
+        .table-card {
+            background: #1a1814; 
+            border: 2px solid #cda45e; 
+            border-radius: 10px;
+            transition: transform 0.3s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 180px; 
+            margin: 1.5rem;
+            font-size: 1.8rem; 
+            width: 100%; 
+        }
+        .table-card a {
+            color: #fff;
+            text-decoration: none;
+            font-family: 'Open Sans', sans-serif; 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+            z-index: 2; 
+            transition: color 0.3s ease;
+        }
+        .table-card:hover {
+            transform: scale(1.02); 
+            border-color: #d9ba85;
+        }
+        .table-card:hover a {
+            color: #cda45e;
+        }
+        .home-page-btn, .kitchen-btn, .auth-btn {
+            font-size: 0.9rem; 
+            font-weight: normal; 
+            color: #fff; 
+            background: transparent; 
+            border: 2px solid #cda45e; 
+            border-radius: 50px;
+            padding: 8px 22px; 
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .home-page-btn:hover, .kitchen-btn:hover, .auth-btn:hover {
+            background: #cda45e; 
+            color: #0c0b09; 
+            text-decoration: none;
+        }
+        .section-title {
+            padding-top: 12px; 
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        .section-title h2 {
+            color: #fff; 
+            font-size: 2rem; 
+            font-weight: 300; 
+            margin-bottom: 10px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        .section-title p {
+            color: #cda45e; 
+            font-size: 1.25rem; 
+            font-weight: 300; 
+        }
+        .buttons-container {
+            position: fixed;
+            top: 25px;
+            right: 15px;
+            display: flex;
+            align-items: center;
+        }
+        .auth-buttons {
+            display: flex; /* Align buttons in a row */
+            gap: 10px; /* Spacing between buttons */
+            align-items: center; /* Vertically center the buttons */
+            margin-right: 20px; /* Adjust as needed for spacing */
+        }
+        .kitchen-btn-container {
+            position: fixed;
+            bottom: 25px;
+            right: 15px;
+        }
+    </style>
+</head>
+<body>
+    <header id="header" class="fixed-top d-flex align-items-center justify-content-between">
+        <div class="container-fluid container-xl">
+            <div class="section-title text-center w-100">
+                <h2>Welcome to Your Dining Experience</h2>
+                <p>Select a table and start your gastronomic journey</p>
+            </div>
+
+            <div class="buttons-container">
+                <div class="auth-buttons">
+                    {% if g.user %}
+                        <span class="auth-btn">{{ g.user['username'] }}</span>
+                        <a href="{{ url_for('auth.logout') }}" class="auth-btn">Log Out</a>
+                        <!-- Improved visibility and alignment for the Add New Item to Menu button -->
+                        <a href="{{ url_for('menu.add_item') }}" class="auth-btn">Add New Item to Menu</a>
+                    {% else %}
+                        <a href="{{ url_for('auth.register') }}" class="auth-btn">Register</a>
+                        <a href="{{ url_for('auth.login') }}" class="auth-btn">Log In</a>
+                    {% endif %}
+                </div>
+                <a href="http://localhost:5001/" class="home-page-btn">HOME PAGE</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <div class="container">
+            <div class="row">
+                {% for table in range(1, 10) %}
+                    <div class="col-md-4">
+                        <div class="table-card">
+                            <a href="{{ url_for('order', table_id=table) }}">Table {{ table }}</a>
+                        </div>
+                    </div>
+                    {% if loop.index % 3 == 0 %} 
+                        </div><div class="row">
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <section class="content">
+        <header>
+            {% block header %}{% endblock %}
+        </header>
+        {% for message in get_flashed_messages() %}
+            <div class="flash">{{ message }}</div>
+        {% endfor %}
+    </section>
+
+    <!-- Kitchen button -->
+    {% if g.user %}
+    <div class="kitchen-btn-container">
+        <a href="{{ url_for('kitchen.orders') }}" class="kitchen-btn">Kitchen</a>
+    </div>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+</body>
+</html>

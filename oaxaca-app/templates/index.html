@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+
+  <title>Oaxaca</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+
+  <!-- CSS Files -->
+  <link href="{{ url_for('static', filename='assets/vendor/animate.css/animate.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/aos/aos.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/boxicons/css/boxicons.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/glightbox/css/glightbox.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.css') }}" rel="stylesheet">
+
+  <link href="{{ url_for('static', filename='assets/css/style.css') }}" rel="stylesheet">
+
+
+</head>
+
+<body>
+
+  <!-- ======= Info Bar ======= -->
+  <div id="topbar" class="d-flex align-items-center fixed-top">
+    <div class="container d-flex justify-content-center justify-content-md-between">
+
+      <div class="contact-info d-flex align-items-center">
+        <i class="bi bi-phone d-flex align-items-center"><span>+447852395507</span></i>
+        <i class="bi bi-clock d-flex align-items-center ms-4"><span> Monday-Sunday: 10AM - 12PM</span></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= Head ======= -->
+  <header id="header" class="fixed-top d-flex align-items-cente">
+    <div class="container-fluid container-xl d-flex align-items-center justify-content-lg-between">
+
+      <h1 class="logo me-auto me-lg-0"><a href="{{ url_for('index') }}">Oaxaca</a></h1>
+
+      <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+          <li><a class="nav-link scrollto active" href="#hero">Home</a></li>
+          <li><a class="nav-link scrollto" href="#about">About</a></li>
+          <li><a class="nav-link scrollto" href="#menu">Menu</a></li>
+          
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+      </nav>
+      <!-- .navbar -->
+      <a href="http://localhost:5002/" class="book-a-table-btn scrollto d-none d-lg-flex">Book a table</a>
+
+    </div>
+  </header>
+  <!-- End Header -->
+
+  <!-- ======= Home Section ======= -->
+  <section id="hero" class="d-flex align-items-center">
+    <div class="container position-relative text-center text-lg-start" data-aos="zoom-in" data-aos-delay="100">
+      <div class="row">
+        <div class="col-lg-8">
+          <h1>Welcome to <span>Oaxaca</span></h1>
+          <h2>Flavors that bring you home!</h2>
+
+          <div class="btns">
+            <a href="#menu" class="btn-menu animated fadeInUp scrollto">Our Menu</a>
+          </div>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+  <!-- End Hero -->
+
+  <main id="main">
+
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <div class="container" data-aos="fade-up">
+
+        <div class="row">
+          <div class="col-lg-6 order-1 order-lg-2" data-aos="zoom-in" data-aos-delay="100">
+            <div class="about-img">
+              <img src="{{ url_for('static', filename='assets/img/about.jpg') }}" alt="">
+            </div>            
+          </div>
+          <div class="col-lg-6 pt-4 pt-lg-0 order-2 order-lg-1 content">
+            <h3>Discover the flavors of tradition and modernity.</h3>
+            <p class="fst-italic">
+              At Oaxaca, we combine time-honored recipes with contemporary innovation to serve you dishes that tell a story — the story of a cuisine that has evolved over centuries, presented with a modern twist.
+            </p>
+            <ul>
+              <li><i class="bi bi-check-circle"></i> Sourced from local farms and suppliers to ensure the freshest ingredients.</li>
+              <li><i class="bi bi-check-circle"></i> A diverse menu that caters to all tastes, including vegetarian and vegan options.</li>
+              <li><i class="bi bi-check-circle"></i> Seasonally inspired dishes that highlight the best of what the current harvest has to offer.</li>
+            </ul>
+            <p>
+              Our commitment to exceptional dining experiences extends beyond the plate. We're dedicated to providing warm hospitality and attentive service, ensuring every visit to Restaurantly is memorable. Whether you're here for a casual meal or a special celebration, our team is ready to welcome you.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+    <!-- End About Section -->
+
+<!-- ======= Menu Section ======= -->
+<section id="menu" class="menu section-bg">
+  <div class="container" data-aos="fade-up">
+
+    <div class="section-title">
+      <h2>The Menu</h2>
+      <p>Explore Our Delicious Mexican Delights</p>
+    </div>
+
+    <div class="row" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-lg-12 d-flex justify-content-center">
+        <ul id="menu-flters">
+          <li data-filter="*" class="filter-active">All</li>
+          <li data-filter=".filter-starters">Starters</li>
+          <li data-filter=".filter-sides">Sides</li>
+          <li data-filter=".filter-main">Main Courses</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="row menu-container" data-aos="fade-up" data-aos-delay="200">
+
+      <div class="col-lg-6 menu-item filter-starters">
+        <img src="{{ url_for('static', filename='assets/img/menu/cheese_quesadilla.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Cheese Quesadilla</a><span>£7.95</span>
+        </div>
+        <div class="menu-ingredients">
+          A grilled flour tortilla filled with melted cheese and optional fillings
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-sides">
+        <img src="{{ url_for('static', filename='assets/img/menu/carne-asada_tacos.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Carne Asada Tacos</a><span>£9.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Three tacos with grilled steak, onions, cilantro, and fresh salsa
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-starters">
+        <img src="{{ url_for('static', filename='assets/img/menu/loaded_nachos.webp') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Loaded Nachos</a><span>£8.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Tortilla chips piled high with cheese, jalapeños, beans, and guacamole
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-sides">
+        <img src="{{ url_for('static', filename='assets/img/menu/taco_salad.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Taco Salad</a><span>£10.95</span>
+        </div>
+        <div class="menu-ingredients">
+          A crispy tortilla bowl filled with lettuce, seasoned beef, cheese, and tomatoes
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-main">
+        <img src="{{ url_for('static', filename='assets/img/menu/chile_relleno.webp') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Chile Relleno</a><span>£11.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Poblano pepper stuffed with cheese and meat, coated in eggs, and fried to perfection
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-starters">
+        <img src="{{ url_for('static', filename='assets/img/menu/grilled_elote.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Grilled Elote</a><span>£4.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Grilled corn on the cob with creamy chili-lime spread and cotija cheese
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-sides">
+        <img src="{{ url_for('static', filename='assets/img/menu/chicken_fajitas.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Chicken Fajitas</a><span>£13.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Sizzling chicken strips served with peppers, onions, and warm tortillas
+        </div>
+      </div>
+
+      <div class="col-lg-6 menu-item filter-main">
+        <img src="{{ url_for('static', filename='assets/img/menu/pollos_asados.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Pollo Asado</a><span>£13.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Char-grilled chicken marinated with a blend of traditional Mexican herbs and spices
+        </div>
+      </div>
+      
+      <div class="col-lg-6 menu-item filter-main">
+        <img src="{{ url_for('static', filename='assets/img/menu/carnitas.jpeg') }}" class="menu-img" alt="">
+        <div class="menu-content">
+          <a href="#">Carnitas</a><span>£14.95</span>
+        </div>
+        <div class="menu-ingredients">
+          Slow-cooked chicken until tender, served with tortillas, salsa, and garnished with fresh cilantro and onions
+        </div>
+      </div>
+      
+    </div>
+
+  </div>
+</section>
+<!-- End Menu Section -->
+
+ <!-- ======= Footer ======= -->
+ <footer id="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="row">
+
+        <div class="col-lg-3 col-md-6">
+          <div class="footer-info">
+            <h3>Oaxaca</h3>
+            <p>
+              Egham Hill<br>
+              Egham TW20 0EX<br><br>
+              <strong>Phone:</strong> +44 7852395507<br>
+              <strong>Email:</strong> Oaxaca@gmail.com<br>
+            </p>
+            <div class="social-links mt-3">
+              <a href="#" class="tiktok"><i class="bx bxl-tiktok"></i></a>
+              <a href="#" class="twitter"><i class="bx bxl-twitter"></i></a>
+              <a href="#" class="instagram"><i class="bx bxl-instagram"></i></a>
+              <a href="#" class="facebook"><i class="bx bxl-facebook"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-6 footer-links">
+          <h4>Links</h4>
+          <ul>
+            <li><i class="bx bx-chevron-right"></i> <a href="#">Home</a></li>
+            <li><i class="bx bx-chevron-right"></i> <a href="#">About us</a></li>
+          </ul>
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="copyright">
+      &copy; Copyright <strong><span>Oaxaca</span></strong>. All Rights Reserved
+    </div>
+    <div class="credits">
+      <!-- All the links in the footer should remain intact. -->
+      <!-- You can delete the links only if you purchased the pro version. -->
+      <!-- Licensing information: https://bootstrapmade.com/license/ -->
+      <!-- Purchase the pro version with working PHP/AJAX contact form: https://bootstrapmade.com/restaurantly-restaurant-template/ -->
+      Designed by <a>MM</a>
+    </div>
+  </div>
+</footer><!-- End Footer -->
+
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- JS Files -->
+  <script src="{{ url_for('static', filename='assets/vendor/aos/aos.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/glightbox/js/glightbox.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/isotope-layout/isotope.pkgd.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/vendor/swiper/swiper-bundle.min.js') }}"></script>
+  
+
+  <!-- Main JS File -->
+  <script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+
+</html>

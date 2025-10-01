@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Basket</title>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='assets/img/about.jpg') }}");
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            height: 100vh; 
+            color: #fff;
+            padding-top: 80px;
+            font-family: "Open Sans", sans-serif;
+            position: relative; /* Necessary for absolute positioning */
+        }
+
+        h1 {
+            text-align: center;
+            color: #cda45e;
+            margin-bottom: 20px;
+        }
+
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            background-color: #1a1814;
+            border: 2px solid #cda45e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #fff;
+            margin: 5px 0;
+        }
+
+        button {
+            background-color: #cda45e;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #d9ba85;
+        }
+
+        .home-button {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .home-button a {
+            display: inline-block;
+            text-align: center;
+            color: #cda45e;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #1a1814;
+            border: 2px solid #cda45e;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .home-button a:hover {
+            background-color: #d9ba85;
+        }
+
+        .removeAll-button {
+            position: fixed;
+            bottom: 140px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .removeAll-button a {
+            display: inline-block;
+            text-align: center;
+            color: #cda45e;
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #1a1814;
+            border: 2px solid #cda45e;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .removeAll-button a:hover {
+            background-color: #d9ba85;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>Basket</h1>
+    <ul>
+        <li>
+            <p>Table Number: {{ basket.table_num }}</p>
+            <p>Waiter ID: {{ basket.waiter_id }}</p>
+            <p>Appertizers: {{ basket.appertizers }}</p>
+            <p>Mains: {{ basket.mains }}</p>
+            <p>Desserts: {{ basket.desserts }}</p>
+            <p>Sides: {{ basket.sides }}</p>
+            <p>Drinks: {{ basket.drinks }}</p>
+            <p>Notes: {{ basket.notes }}</p>
+            <p>Total Cost: £ {{ total }}</p>
+            <div class="removeAll-button">
+                <a href="{{ url_for('basket_removeAll', table_id = basket.table_num ) }}">Remove All</button>
+            </div>
+        </li>
+    </ul>
+
+    <div class="home-button">
+        <a href="{{ url_for('home') }}">HOME</a>
+    </div>
+</body>
+</html>

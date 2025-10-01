@@ -1,0 +1,190 @@
+/* Basic reset for styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Open Sans", sans-serif;
+    background: #0c0b09;
+    color: #fff;
+}
+
+/* Style for the table selection links */
+.tables a {
+    display: inline-block;
+    background-color: #4CAF50; /* A green color */
+    color: white;
+    padding: 20px;
+    margin: 10px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+}
+
+.tables a:hover {
+    background-color: #45a049; /* A darker green shade for hover state */
+}
+
+/* Style for the order form */
+form {
+    margin: 20px 0;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+button {
+    background-color: #008CBA; /* Blue */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+button:hover {
+    background-color: #007B9E; /* Darker blue */
+}
+
+button:focus {
+    outline: none;
+}
+.orders {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.order {
+    width: calc(30% - 20px);
+    margin: 10px; 
+    padding: 20px;
+    background-color: rgba(61, 61, 61, 0.5); 
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+
+.order h2 {
+    margin-bottom: 15px;
+}
+
+.order ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.order li {
+    background-color: #ddd; 
+    margin-bottom: 5px;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.order p {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: #2c2c2c;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+}
+
+
+.footer .button {
+    background-color: #d2b55b; 
+    color: #2c2c2c;
+    padding: 10px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 4px 2px;
+}
+
+button {
+    background-color: #d2b55b; 
+    color: #2c2c2c; 
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #bfa54a; 
+}
+
+
+.search-container {
+    margin-left: 20px;
+}
+
+.search-container input[type="text"] {
+    padding: 10px;
+    margin-right: 5px;
+    font-size: 17px;
+    border: 1px solid #ddd;
+}
+
+.search-container button {
+    padding: 10px 20px;
+    background-color: #4CAF50; /* Green */
+    color: white;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+}
+
+.search-container input[type="text"],
+.search-container button {
+    background-color: #3d3d3d;
+    border: 1px solid #525252;
+    color: #ffffff;
+}
+
+.high-priority {
+    border-color: red; 
+    background-color: #ffdddd; 
+}
+.priority-icon {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #525252;
+}
+.search-container {
+    margin-left: 20px; 
+}
+
+.order.ready-for-pickup {
+    border-color: #4CAF50; 
+    background-color: rgba(232, 245, 233, 0.5); 
+}

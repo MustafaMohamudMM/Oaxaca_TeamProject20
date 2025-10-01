@@ -1,0 +1,168 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('bg-img.jpg');
+    background-size: cover;
+    background-repeat: no-repeat; 
+    background-attachment: fixed; 
+    background-position: center;
+    filter: blur(5px); /* Add blur effect */
+    z-index: -1; /* Ensures the background is behind */
+}
+
+/* Header styles */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #343a40;
+    color: #fff; 
+}
+
+/* Navigation buttons styles */
+.left-buttons-container {
+    display: flex;
+    align-items: center;
+}
+
+.left-buttons button {
+    width: 150px;
+    height: 50px;
+    margin-right: 10px;
+    transition: background-color 0.3s, border-width 0.3s;
+    position: relative;
+    background-color: #6c757d; 
+    color: #fff; 
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.left-buttons button:hover {
+    background-color: #495057;
+}
+
+.left-buttons button.selected {
+    background-color: #007bff;
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.5);
+}
+
+/* Main content styles */
+.main-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Total price section styles */
+.total-price {
+    text-align: center;
+    margin-top: 20px;
+    color: #007bff;
+}
+
+/* General dropdown styles */
+.dropdown, .sub-dropdown {
+    display: none;
+    margin-top: 10px;
+}
+
+.dropdown .box, .sub-dropdown .box {
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    background-color: #fff;
+    border-radius: 5px;
+}
+
+.dropdown .box:hover, .sub-dropdown .box:hover {
+    background-color: #f8f9fa;
+}
+
+.dropdown .box.selected, .sub-dropdown .box.selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* Adjustments for buttons within dropdowns */
+.dropdown .box.main-selected {
+    background-color: #007bff;
+    color: #fff;
+}
+
+/* Select Table button styles */
+.select-table-button {
+    display: inline-block;
+    width: 200px;
+    height: 50px;
+    margin-bottom: 20px;
+    background-color: #28a745; 
+    color: #fff; 
+    text-align: center; 
+    line-height: 50px; 
+    text-decoration: none; /* Remove default underline */
+    border-radius: 25px; /* Make it rounded */
+    border: 2px solid #28a745; 
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; 
+    font-size: 13px;
+}
+
+.select-table-button:hover {
+    background-color: #218838; /* Darker shade for hover effect */
+}
+
+/* Call Waiter button styles */
+.call-waiter-button {
+    width: 200px;
+    height: 50px;
+    background-color: #dc3545; 
+    color: #fff; 
+    border: 2px solid #dc3545; 
+    border-radius: 25px; /* Make it rounded */
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; 
+}
+
+.call-waiter-button:hover {
+    background-color: #c82333; 
+}
+
+.selected-items-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Send to Kitchen button styles */
+.send-to-kitchen-button {
+    width: 200px;
+    height: 50px;
+    background-color: #ffc107; 
+    color: #fff; 
+    border: 2px solid #ffc107; 
+    border-radius: 25px; /* Make it rounded */
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s; 
+}
+
+.send-to-kitchen-button:hover {
+    background-color: #9b7504; 
+}
+
+/* Style for selected items in the list */
+.selected-items-container ul li {
+    color: white; /* Set text color to white */
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Testing Sandpit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <div class="header">
+        <div class="left-buttons-container">
+            <div class="left-buttons">
+                <button>Menu Home</button>
+                <button>Allergies</button>
+                <button class="left-buttons" onclick="showDrinksDropdown(event, this, 'Drinks')">Drinks</button>
+            </div>
+        </div>
+        
+        <div class="background"></div>
+
+        <div class="left-buttons">
+            <button class="left-buttons" onclick="showStartersDropdown(event, this, 'Starters')">Starters</button>
+            <button class="left-buttons" onclick="showMainsDropdown(event, this, 'Mains')">Mains</button>
+            <button class="left-buttons" onclick="showDessertsDropdown(event, this, 'Desserts')">Desserts</button>
+            <button class="left-buttons">Kids</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <a href="http://192.168.1.219:5002" class="select-table-button">Select Table</a>
+        <button id="callWaiterButton" class="call-waiter-button">Call Waiter</button>
+
+        <!-- Dropdown for Mains -->
+        <div class="dropdown" id="mainsDropdown">
+            <div class="box" onclick="showSubDropdown(this, 'Tacos')">Tacos</div>
+            <div class="box" onclick="showSubDropdown(this, 'Nachos')">Nachos</div>
+            <div class="box" onclick="showSubDropdown(this, 'Burritos')">Burritos</div>
+            <div class="box" onclick="showSubDropdown(this, 'Light bites')">Light bites</div>
+            <div class="box" onclick="showSubDropdown(this, 'Vegetarian')">Vegetarian</div>
+            <div class="box" onclick="showSubDropdown(this, 'Vegan')">Vegan</div>
+        </div>
+
+        <!-- Sub-dropdown for Mains -->
+        <div class="sub-dropdown" id="subDropdown"></div>
+
+        <!-- Dropdown for Starters -->
+        <div class="dropdown" id="startersDropdown">
+            <div class="box" onclick="showSubDropdownStarters(this, 'Soup')">Soup</div>
+            <div class="box" onclick="showSubDropdownStarters(this, 'Salad')">Salad</div>
+            <div class="box" onclick="showSubDropdownStarters(this, 'Appetiser')">Appetiser</div>
+        </div>
+
+        <!-- Sub-dropdown for Starters -->
+        <div class="sub-dropdown" id="startersSubDropdown"></div>
+
+        <!-- Dropdown for Drinks -->
+        <div class="dropdown" id="drinksDropdown">
+            <div class="box" onclick="showSubDropdownDrinks(this, 'Alcoholic')">Alcoholic Drinks</div>
+            <div class="box" onclick="showSubDropdownDrinks(this, 'Soft')">Soft Drinks</div>
+        </div>
+
+        <!-- Sub-dropdown for Drinks -->
+        <div class="sub-dropdown" id="drinksSubDropdown"></div>
+
+        <!-- Dropdown for Desserts -->
+        <div class="dropdown" id="dessertsDropdown">
+            <div class="box" onclick="showSubDropdownDesserts(this, 'Hot')">Hot Desserts</div>
+            <div class="box" onclick="showSubDropdownDesserts(this, 'Cold')">Cold Desserts</div>
+        </div>
+
+        <!-- Sub-dropdown for Desserts -->
+        <div class="sub-dropdown" id="dessertsSubDropdown"></div>
+
+        <!-- Total Price Section (initially hidden) -->
+        <div class="total-price" id="totalPrice" style="display: none;">
+            <label>Total Price:</label>
+            <input type="text" readonly value="£0.00">
+        </div>
+
+        <div class="selected-items-container">
+            <!-- Selected Items List -->
+            <ul id="selectedItemsList"></ul>
+        
+            <!-- Send to Kitchen Button -->
+            <button id="sendToKitchenButton" class="send-to-kitchen-button">Send to Kitchen</button>
+        </div>
+        
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kitchen UI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="header">
+        <h1>OAXCACA Kitchen Orders</h1>
+        <div class="search-container">
+            <form action="{{ url_for('kitchen') }}" method="get">
+                <input type="text" placeholder="Search orders..." name="search" value="{{ search_query }}">
+                <button type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- The container for all orders -->
+    <div class="orders">
+        {% for order in orders %}
+            <div class="order {{ 'ready-for-pickup' if order.ready_for_pickup }}">
+                <div class="priority-icon" style="background-color: {{ order.priority_color }};"></div>
+                <span class="order-timer" data-timestamp="{{ order.timestamp.isoformat() }}" id="timer{{ loop.index }}"></span>
+                
+                <h2>Table {{ order.table_id }}</h2>
+            
+                <p>Order Sent: {{ order.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                <ul>
+                    {% for item in order.order_items %}
+                        <li>{{ item.name }} - ${{ item.price }}</li>
+                    {% endfor %}
+                </ul>
+                <p>Status: {{ order.status }}</p>
+                {% if not order.completed %}
+                    <form action="{{ url_for('mark_as_completed', order_id=loop.index0) }}" method="post">
+                        <button type="submit">Mark as Completed</button>
+                    </form>
+                {% endif %}
+                <form action="{{ url_for('remove_order', order_id=loop.index0) }}" method="post">
+                    <button type="submit">Remove from List</button>
+                </form>
+                {% if order.status == 'COMPLETED' and not order.ready_for_pickup %}
+                <form action="{{ url_for('mark_for_pickup', order_id=loop.index0) }}" method="post">
+                    <button type="button" class="call-waiter-button" data-table-id="{{order.table_id}}">Call Waiter</button>
+                </form>
+    {% endif %}
+            </div>
+            
+        {% endfor %}
+    </div>
+
+    <div class="footer">
+        <a href="{{ url_for('view_completed_orders') }}" class="button">Completed Orders</a>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const timers = document.querySelectorAll('.order-timer');
+    
+        timers.forEach(function(timer) {
+            const startTime = new Date(timer.getAttribute('data-timestamp'));
+            const priorityIcon = timer.previousElementSibling; 
+            const updateTimer = function() {
+                const now = new Date();
+                const elapsedTime = now - startTime;
+    
+               
+                const minutes = Math.floor(elapsedTime / 60000);
+    
+                
+                timer.textContent = `${minutes} min`;
+    
+             
+                if (minutes < 10) {
+                    timer.style.color = 'green';
+                    priorityIcon.style.backgroundColor = 'green';
+                } else if (minutes >= 10 && minutes <= 20) {
+                    timer.style.color = 'orange';
+                    priorityIcon.style.backgroundColor = 'orange';
+                } else {
+                    timer.style.color = 'red';
+                    priorityIcon.style.backgroundColor = 'red';
+                }
+    
+            
+                setTimeout(updateTimer, 60000);
+            };
+    
+            updateTimer();
+        });
+    });
+
+    document.querySelectorAll('.call-waiter-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const tableId = this.dataset.tableId;
+            fetch('/call_waiter', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ table_id: tableId })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log(data);
+                alert(data.message);
+            })
+            .catch(error => console.error('Error:', error));
+        });
+    });
+    </script>
+</body>
+</html>
+

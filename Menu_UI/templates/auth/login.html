@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Log In</title>
+  <!-- Bootstrap CSS -->
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <!-- CSS files -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styleMM.css') }}">
+  <style>
+    body {
+      background: #0c0b09; 
+      color: #fff; 
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-container {
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+      border: 2px solid #cda45e;
+      border-radius: 10px;
+      background: #1a1814; 
+    }
+    .form-label {
+      margin-top: 10px;
+    }
+    .form-control {
+      background: none;
+      border: 1px solid #cda45e;
+      color: #fff;
+      margin-bottom: 15px;
+    }
+    .btn-primary {
+      background-color: #cda45e;
+      border-color: #cda45e;
+      margin-top: 10px;
+    }
+    .btn-primary:hover {
+      background-color: #d9ba85; 
+      border-color: #d9ba85;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <form method="post">
+      <div class="form-group">
+        <label for="username" class="form-label">Username</label>
+        <input type="text" class="form-control" name="username" id="username" required>
+      </div>
+      <div class="form-group">
+        <label for="password" class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" id="password" required>
+      </div>
+      <button type="submit" class="btn btn-primary">Log In</button>
+    </form>
+  </div>
+</body>
+</html>

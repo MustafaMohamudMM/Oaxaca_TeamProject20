@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order for Table {{ table_id }}</title>
+
+    <!-- Include Bootstrap CSS and custom style sheets -->
+    <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styleMM.css') }}">
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='assets/img/about.jpg') }}");
+            color: #cda45e; 
+            font-family: 'Open Sans', sans-serif; 
+            padding-top: 80px; 
+        }
+        h1, h2 {
+        font-size: 2rem;
+        color: #cda45e; 
+        margin-bottom: 0.5rem;
+        }
+        .order-form-container {
+            background: rgba(12, 11, 9, 0.8); 
+            padding: 2rem;
+            border-radius: 10px;
+            color: #fff; 
+        }
+        .menu-item {
+            margin-bottom: 1rem;
+        }
+        .menu-item img {
+            width: 100px; 
+            height: auto;
+            margin-right: 1rem;
+        }
+        .menu-item label {
+            display: flex;
+            align-items: center;
+            background-color: #1a1814;
+            padding: 0.5rem;
+            border-radius: 10px;
+        }
+        .menu-item input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+        .submit-order-btn {
+            display: block;
+            width: 100%;
+            background-color: #cda45e; 
+            color: #0c0b09; 
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+        .submit-order-btn:hover {
+            background-color: #d9ba85; 
+        }
+        .form-control {
+            background: transparent; 
+            color: #fff;
+            border: 1px solid #cda45e; 
+        }
+        .form-control:focus {
+            background: transparent;
+            color: #fff;
+            border-color: #d9ba85;
+        }
+        label.text-white {
+            color: #fff; 
+        }
+    </style>
+
+        </head>
+        <body>
+
+            <div class="container">
+                <h1 class="text-center text-white mb-4">Order for Table {{ table_id }}</h1>
+                <div class="order-form-container">
+                    <form action="{{ url_for('submit_order') }}" method="post">
+                        <input type="hidden" name="table_id" value="{{ table_id }}">
+                        <input type="hidden" name="waiter_id" value="1"> <!-- Assuming a default waiter ID for now -->
+            
+                        {% for category, items in menu_items.items() %}
+                            <h2 class="text-center text-white">{{ category }}</h2>
+                            <div class="row">
+                                {% for item in items %}
+                                    <div class="col-md-6 menu-item">
+                                        <label>
+                                            <img src="{{ url_for('static', filename='img/menu/' ~ item.image) }}" alt="{{ item.title }}">
+                                            <input type="checkbox" name="selected_{{ category }}[]" value="{{ item.title }}"> 
+                                            {{ item.title }} - £{{ item.cost }}
+                                        </label>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                        
+                        <div class="form-group mt-3">
+                            <label for="notes" class="text-white">Additional Notes:</label>
+                            <textarea name="notes" class="form-control" rows="4"></textarea>
+                        </div>
+            
+                        <button type="submit" class="submit-order-btn mt-3">Submit Order</button>
+                    </form>
+                </div>
+            </div>
+            
+            <script src="{{ url_for('static', filename='js/bootstrap.bundle.min.js') }}"></script>
+
+        </body>
+        </html>

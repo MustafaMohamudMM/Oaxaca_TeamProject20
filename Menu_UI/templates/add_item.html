@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %} 
+    <h1>Add New Item to Menu</h1>
+    <form method="post">
+        <label for="item_type">Select Item Type:</label>
+        <select id="item_type" name="item_type">
+            {% for item_type in item_types %}
+                <option value="{{ item_type }}">{{ item_type }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Continue</button>
+        <br><br>
+    </form>
+{% endblock %}

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Completed Orders</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <h1>Completed Orders</h1>
+    <div class="orders">
+        {% for order in completed_orders %}
+            <div class="order">
+                <h2>Table {{ order.table_id }}</h2>
+                <p>Order Completed: {{ order.completed_time.strftime('%Y-%m-%d %H:%M:%S') }}</p>
+                <ul>
+                    {% for item in order.order_items %}
+                        <li>{{ item.name }} - ${{ item.price }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+    <a href="{{ url_for('kitchen') }}">Back to Kitchen</a>
+</body>
+</html>
